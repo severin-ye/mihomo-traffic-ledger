@@ -3,6 +3,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+. (Join-Path $PSScriptRoot "gstack-check.ps1")
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $goCommand = Get-Command go.exe -ErrorAction SilentlyContinue
 $goExe = if ($goCommand) { $goCommand.Source } else { $null }
@@ -27,8 +28,8 @@ Push-Location $repoRoot
 try {
     New-Item -ItemType Directory -Force -Path "dist" | Out-Null
     $env:GOPROXY = "https://goproxy.cn,direct"
-    & $goExe test ./... -count=1
-    if ($LASTEXITCODE -ne 0) { throw "Go 测试失败。" }
+    $quotedGo=$goExe.Replace("'","''")
+    Invoke-GstackCheck -Label 'mihomo-go-tests' -Command "& '$quotedGo' test ./... -count=1"
 
     & $goExe build -trimpath -ldflags "-s -w -H=windowsgui" -o "dist\ClashTrafficMonitor.exe" .
     if ($LASTEXITCODE -ne 0) { throw "Windows 应用构建失败。" }

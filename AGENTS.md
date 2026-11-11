@@ -63,3 +63,7 @@ These instructions apply to the entire repository. If a deeper directory later g
 go test ./...
 go build -o traffic-monitor main.go
 ```
+
+## 发布工具检查
+
+见[发布通用检查与产品验收](docs/gstack-release-checks.md)：所选通用检查由gstack管理证据，原生构建和真实数据/安装验收保留，缺失凭据不能自行放行。

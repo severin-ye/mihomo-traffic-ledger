@@ -3348,11 +3348,11 @@ func TestEmbeddedIndexIncludesGithubAndLicenseFooter(t *testing.T) {
 		`class="panel card card-total"`,
 		`id="secondaryTitle"`,
 		`id="detailTitle"`,
-		`开源协议：MIT · 版本：v1.1.0`,
+		`自有代码许可：MITNC-1.0 · 版本：v1.1.0`,
 		`href="https://github.com/severin-ye/mihomo-traffic-ledger"`,
 		`>GitHub<`,
 		`href="/LICENSE"`,
-		`>MIT License<`,
+		`>MITNC-1.0 / MIT<`,
 	} {
 		if !strings.Contains(html, want) {
 			t.Fatalf("expected embedded index.html to contain %q", want)
@@ -3616,6 +3616,8 @@ func TestRoutesServeLicense(t *testing.T) {
 		t.Fatalf("expected text/plain content type, got %q", contentType)
 	}
 	for _, want := range []string{
+		"MIT + NO CLAUDE License (MITNC-1.0)",
+		"Copyright (c) 2026 zhf883680",
 		"MIT License",
 		"Permission is hereby granted, free of charge",
 	} {

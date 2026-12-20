@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://github.com/severin-ye/mihomo-traffic-ledger/releases/latest"><img alt="最新版本" src="https://img.shields.io/github/v/release/severin-ye/mihomo-traffic-ledger?style=flat-square"></a>
   <a href="https://github.com/severin-ye/mihomo-traffic-ledger/actions/workflows/release.yml"><img alt="发布构建" src="https://img.shields.io/github/actions/workflow/status/severin-ye/mihomo-traffic-ledger/release.yml?style=flat-square&label=release"></a>
-  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square"></a>
+  <a href="LICENSE"><img alt="MITNC-1.0" src="https://img.shields.io/badge/license-MITNC--1.0-blue?style=flat-square"></a>
   <img alt="Windows x64" src="https://img.shields.io/badge/Windows-10%2F11%20x64-0078D4?style=flat-square&logo=windows">
 </p>
 
@@ -127,7 +127,7 @@ go test ./...
 
 本项目修改自 [zhf883680/clash-traffic-monitor](https://github.com/zhf883680/clash-traffic-monitor)。上游提供了最初的 Go 服务、SQLite 流量聚合、Web 看板和 Mihomo 集成；本项目在此基础上增加了 Windows 软件流量账本、命名管道连接、永久多层汇总、托盘应用、安装程序及相关使用体验。
 
-项目采用 [MIT License](LICENSE)。原作者的版权声明被完整保留，独立修改部分另行增加版权声明。第三方组件及其许可证见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+Severin Ye 的原创代码采用 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE)。该源码可用许可允许商用，Anthropic 等协议列明的主体除外。第三方内容沿用原许可。原作者的版权声明被完整保留，独立修改部分另行增加版权声明。第三方组件及其许可证见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 Mihomo、Clash、Clash Verge Rev、Windows 及其他名称可能是各自权利人的商标。
 

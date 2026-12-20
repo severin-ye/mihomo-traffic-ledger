@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://github.com/severin-ye/mihomo-traffic-ledger/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/severin-ye/mihomo-traffic-ledger?style=flat-square"></a>
   <a href="https://github.com/severin-ye/mihomo-traffic-ledger/actions/workflows/release.yml"><img alt="Release build" src="https://img.shields.io/github/actions/workflow/status/severin-ye/mihomo-traffic-ledger/release.yml?style=flat-square&label=release"></a>
-  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square"></a>
+  <a href="LICENSE"><img alt="MITNC-1.0" src="https://img.shields.io/badge/license-MITNC--1.0-blue?style=flat-square"></a>
   <img alt="Windows x64" src="https://img.shields.io/badge/Windows-10%2F11%20x64-0078D4?style=flat-square&logo=windows">
 </p>
 
@@ -127,7 +127,7 @@ Please include reproduction steps for collector or accounting issues and screens
 
 This project is a modified derivative of [zhf883680/clash-traffic-monitor](https://github.com/zhf883680/clash-traffic-monitor), which provided the original Go service, SQLite traffic aggregation, dashboard, and Mihomo integration. This derivative adds the Windows process ledger, named-pipe transport, permanent multi-level rollups, tray application, installer, and related user experience.
 
-The project is distributed under the [MIT License](LICENSE). The original copyright notice is preserved, and the independent modifications carry an additional copyright notice. Third-party components and their licenses are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Severin Ye's original code is available under [MIT + NO CLAUDE (MITNC-1.0)](LICENSE). This source-available license permits commercial use except by Anthropic and other excluded parties. Third-party material retains its original terms. The original copyright notice is preserved, and the independent modifications carry an additional copyright notice. Third-party components and their licenses are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Mihomo, Clash, Clash Verge Rev, Windows, and other names may be trademarks of their respective owners.
 

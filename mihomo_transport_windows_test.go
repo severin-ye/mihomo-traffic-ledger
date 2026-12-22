@@ -55,8 +55,8 @@ func startPipeTestServer(t *testing.T) *pipeTestServer {
 		}
 	}}
 	go p.server.Serve(listener)
-	waitPipeReady(t, pipe, p)
-	t.Cleanup(func() { p.server.Close() })
+t.Cleanup(func() { p.server.Close() })
+waitPipeReady(t, pipe, p)
 	return p
 }
 

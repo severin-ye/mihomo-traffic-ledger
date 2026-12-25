@@ -334,6 +334,7 @@ function syncModeUI() {
   document.body.classList.toggle("summary-mode", state.mode === "summary")
   elements.modeTabs.forEach((tab) => {
     tab.classList.toggle("active", tab.dataset.mode === state.mode)
+    tab.setAttribute("aria-pressed", String(tab.dataset.mode === state.mode))
   })
   if (elements.secondaryChart) {
     elements.secondaryChart.classList.toggle("hidden", state.mode !== "summary")
@@ -421,6 +422,11 @@ function renderTruncatedText(text, className = "", fallback = "Unknown") {
 }
 
 function setStatus(text, isError = false) {
+  const message = document.querySelector("dialog[open] .modal-message")
+  if (message) {
+    message.textContent = text
+    message.classList.toggle("error", isError)
+  }
   if (!text) {
     elements.statusBanner.textContent = ""
     elements.statusBanner.classList.add("hidden")
@@ -436,6 +442,7 @@ function setStatus(text, isError = false) {
 function syncDimensionTabs() {
   elements.dimensionTabs.forEach((button) => {
     button.classList.toggle("active", button.dataset.dimension === elements.dimension.value)
+    button.setAttribute("aria-pressed", String(button.dataset.dimension === elements.dimension.value))
   })
 }
 
@@ -541,10 +548,19 @@ function syncSettingsForm() {
   elements.retentionDays.value = state.retentionDays
 }
 
+function syncDialog(dialog, visible) {
+  if (dialog.open === visible) return
+  if (!visible) dialog.close()
+  dialog.classList.toggle("hidden", !visible)
+  if (visible) {
+    dialog.querySelector(".modal-message").textContent = ""
+    dialog.showModal()
+  }
+}
+
 function syncSettingsUI() {
   const panelVisible = state.settingsOpen || state.settingsRequired
-  elements.settingsModal.classList.toggle("hidden", !panelVisible)
-  elements.settingsModal.setAttribute("aria-hidden", String(!panelVisible))
+  syncDialog(elements.settingsModal, panelVisible)
   elements.dashboardShell.classList.toggle("hidden", state.settingsRequired)
   elements.runtimeSummary.classList.toggle("hidden", state.settingsRequired)
   elements.settingsCancelBtn.classList.toggle("hidden", state.settingsRequired)
@@ -566,8 +582,7 @@ function syncSettingsUI() {
 }
 
 function syncAutoSwitchUI() {
-  elements.autoSwitchModal.classList.toggle("hidden", !state.autoSwitchOpen)
-  elements.autoSwitchModal.setAttribute("aria-hidden", String(!state.autoSwitchOpen))
+  syncDialog(elements.autoSwitchModal, state.autoSwitchOpen)
 }
 
 function mergeAutoSwitchGroups(groups, groupTargets) {
@@ -1529,15 +1544,13 @@ elements.detailSearch.addEventListener("input", (event) => {
 })
 elements.trendCanvas.addEventListener("mousemove", showTrendTooltip)
 elements.trendCanvas.addEventListener("mouseleave", hideTrendTooltip)
-document.addEventListener("keydown", (event) => {
-  if (event.key !== "Escape") return
-  if (state.autoSwitchOpen) {
-    closeAutoSwitchPanel()
-    return
-  }
-  if (state.settingsOpen && !state.settingsRequired) {
-    closeSettingsPanel()
-  }
+elements.settingsModal.addEventListener("cancel", (event) => {
+  event.preventDefault()
+  closeSettingsPanel()
+})
+elements.autoSwitchModal.addEventListener("cancel", (event) => {
+  event.preventDefault()
+  closeAutoSwitchPanel()
 })
 
 elements.tableBody.addEventListener("click", async (event) => {

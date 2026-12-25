@@ -1830,6 +1830,45 @@ th {
   .toolbar-group { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 6px; }
   .toolbar-field :is(input, select) { flex: 1 1 0; }
   .toolbar .toolbar-action { min-height: 40px; height: auto; padding-inline: 4px; white-space: normal; }
-  .dimension-tabs { flex-wrap: wrap; gap: 4px; }
-  .dimension-tab { flex: 1 0 5em; width: auto; }
+  .dimension-tabs { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 4px; width: 100%; }
+  .dimension-tab { min-width: 0; min-height: 44px; padding-inline: 2px; }
+}
+
+:root { --muted: #53657c; --shadow: 0 3px 10px rgb(31 48 78 / 5%); }
+:where(button, a, select, input, [tabindex]):focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.page { max-width: 112rem; margin-inline: auto; padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+.topbar-row, .toolbar, .summary-intro, .panel-head, .settings-actions, .auto-switch-events-head { flex-wrap: wrap; }
+.topbar-row > *, .dashboard > *, .overview-grid > *, .settings-layout > *, .auto-switch-grid > *, .auto-switch-layout > * { min-width: 0; }
+.dimension-tab, .mode-tab, .toolbar-action, .modal-close { min-height: 40px; }
+.summary-grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap: .625rem; }
+.summary-chip { padding: .8rem 1rem; border-radius: 14px; overflow-wrap: anywhere; }
+.summary-value, .card-value, .detail-table-wrap { font-variant-numeric: tabular-nums; }
+.selection-path, .settings-description, .settings-meta, .auto-switch-card { overflow-wrap: anywhere; }
+.settings-description { max-width: 58ch; line-height: 1.65; }
+.detail-table-wrap, .auto-switch-table-wrap { max-width: 100%; overscroll-behavior: contain; }
+.detail-table-wrap th, .auto-switch-table-wrap th { position: sticky; top: 0; background: var(--panel-strong); z-index: 1; }
+body:has(.modal-shell[open]) { overflow: hidden; }
+dialog.modal-shell { border: 0; max-width: none; max-height: none; width: 100%; height: 100dvh; color: inherit; margin: 0; background: transparent; }
+dialog.modal-shell::backdrop { background: transparent; }
+dialog.modal-shell:not([open]), .modal-message:empty { display: none; }
+.modal-panel { max-height: calc(100dvh - 3rem); overscroll-behavior: contain; }
+.modal-message { font-size: .875rem; color: var(--muted-strong); overflow-wrap: anywhere; }
+.modal-message.error { color: #b42335; }
+.auto-switch-grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr)); }
+@media (max-width: 54rem) {
+  .settings-layout, .auto-switch-layout { grid-template-columns: minmax(0,1fr); }
+  .settings-field input { min-width: 0; width: 100%; }
+  .summary-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .summary-chip { padding: .75rem; }
+  .dashboard .panel-head { gap: .625rem; }
+  .detail-search { min-width: 0; max-width: 100%; }
+}
+@media (max-height: 32rem), (max-width: 40rem) {
+  dialog.modal-shell { padding: .75rem; }
+  .modal-shell .modal-panel { max-height: calc(100dvh - 1.5rem); width: 100%; padding: 1rem; }
+  .modal-topbar { align-items: flex-start; }
+  .settings-actions > button { flex: 1 1 auto; min-height: 44px; }
+  .toolbar-field input, .settings-field input { font-size: 1rem; }
+  .dashboard :is(.ranking-panel,.secondary-panel,.detail-panel) { height: auto; min-height: 0; }
+  .ranking-list, .detail-table-wrap { max-height: max(15rem,58dvh); }
 }

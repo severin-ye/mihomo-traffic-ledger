@@ -1819,3 +1819,17 @@ th {
     scroll-behavior: auto !important;
   }
 }
+
+/* Date inputs have intrinsic widths. Let the filter group wrap before actions do. */
+.toolbar, .toolbar-group, .toolbar-field, .toolbar-field input, .toolbar-field select { min-width: 0; }
+.toolbar-group { flex-wrap: wrap; max-width: 100%; }
+.toolbar-field input, .toolbar-field select { max-width: 100%; }
+@media (max-width: 760px) {
+  .toolbar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .toolbar-filter, .toolbar-group { grid-column: 1 / -1; }
+  .toolbar-group { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 6px; }
+  .toolbar-field :is(input, select) { flex: 1 1 0; }
+  .toolbar .toolbar-action { min-height: 40px; height: auto; padding-inline: 4px; white-space: normal; }
+  .dimension-tabs { flex-wrap: wrap; gap: 4px; }
+  .dimension-tab { flex: 1 0 5em; width: auto; }
+}
